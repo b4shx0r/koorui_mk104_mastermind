@@ -29,6 +29,8 @@ SETTINGS = Path(os.environ["LOCALAPPDATA"]) / "MK104 RGB" / "settings.json"
 
 
 def autostart_command():
+    if getattr(sys, "frozen", False):
+        return subprocess.list2cmdline([sys.executable, "--tray"])
     pythonw = Path(sys.executable).with_name("pythonw.exe")
     return subprocess.list2cmdline([str(pythonw), str(Path(__file__).resolve()), "--tray"])
 
