@@ -2,6 +2,8 @@
 
 Windows app for live RGB lighting on the KOORUI MK104 (USB 320F:505B, revision 1.04). It offers solid colors, breathing, directional waves, per-key reactions, and a Knight Rider effect with a numpad snake.
 
+![KOORUI MK104 Mastermind showing the lighting modes and RGB color controls](docs/mastermind-screenshot.png)
+
 ## Setup
 
 Install 64-bit Python 3.10 or later on Windows and make sure `python` and `pythonw` are on PATH. In this directory, install the dependencies locally.
