@@ -2,10 +2,6 @@ name: Windows release
 
 on:
   push:
-    branches:
-      - main
-    paths:
-      - '.github/workflows/release.yml'
     tags:
       - 'v*'
 
@@ -23,15 +19,22 @@ jobs:
           architecture: x64
       - name: Install build dependencies
         run: python -m pip install -r requirements.txt pyinstaller==6.17.0
+      - name: Render the tray icon for the Windows executable
+        run: python -c "from mk104 import app_icon; app_icon().save('mastermind.ico', sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64)])"
       - name: Build Windows executable
         run: >
           python -m PyInstaller --clean --noconfirm --onefile --windowed
           --name KOORUI-MK104-Mastermind
+          --icon mastermind.ico
           --add-data "translations.json;."
           --hidden-import pystray._win32
           mk104.py
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.0' }}
-        run: gh release create "$env:RELEASE_TAG" dist/KOORUI-MK104-Mastermind.exe --verify-tag --title "KOORUI MK104 Mastermind $env:RELEASE_TAG" --generate-notes
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          $file = Get-Item -LiteralPath dist/KOORUI-MK104-Mastermind.exe
+          $checksum = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$checksum  $($file.Name)" | Set-Content -LiteralPath dist/SHA256SUMS.txt -Encoding ascii
+          gh release create "$env:RELEASE_TAG" dist/KOORUI-MK104-Mastermind.exe dist/SHA256SUMS.txt --verify-tag --title "KOORUI MK104 Mastermind $env:RELEASE_TAG" --generate-notes
