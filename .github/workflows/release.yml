@@ -2,6 +2,10 @@ name: Windows release
 
 on:
   push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/release.yml'
     tags:
       - 'v*'
 
@@ -29,4 +33,5 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" dist/KOORUI-MK104-Mastermind.exe --verify-tag --title "KOORUI MK104 Mastermind ${{ github.ref_name }}" --generate-notes
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.0' }}
+        run: gh release create "$env:RELEASE_TAG" dist/KOORUI-MK104-Mastermind.exe --verify-tag --title "KOORUI MK104 Mastermind $env:RELEASE_TAG" --generate-notes
