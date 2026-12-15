@@ -4,6 +4,22 @@ Windows app for live RGB lighting on the KOORUI MK104 (USB 320F:505B, revision 1
 
 ![KOORUI MK104 Mastermind showing the lighting modes and RGB color controls](docs/mastermind-screenshot.png)
 
+## Windows download
+
+[Download KOORUI MK104 Mastermind v1.0.1](https://github.com/b4shx0r/koorui_mk104_mastermind/releases/tag/v1.0.1)
+
+SHA-256 for `KOORUI-MK104-Mastermind.exe` (v1.0.1):
+
+```text
+52086f75aa5948c88bd3949010c4d664993404b918e3c8b2d5a43999cc909178
+```
+
+To verify the download from PowerShell, run this in the folder containing the EXE and compare the result with the value above.
+
+```powershell
+Get-FileHash .\KOORUI-MK104-Mastermind.exe -Algorithm SHA256
+```
+
 ## Setup
 
 Install 64-bit Python 3.10 or later on Windows and make sure `python` and `pythonw` are on PATH. In this directory, install the dependencies locally.
