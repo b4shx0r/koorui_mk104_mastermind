@@ -6,12 +6,12 @@ Windows app for live RGB lighting on the KOORUI MK104 (USB 320F:505B, revision 1
 
 ## Windows download
 
-[Download KOORUI MK104 Mastermind v1.0.2](https://github.com/b4shx0r/koorui_mk104_mastermind/releases/tag/v1.0.2)
+[Download KOORUI MK104 Mastermind v1.0.3](https://github.com/b4shx0r/koorui_mk104_mastermind/releases/tag/v1.0.3)
 
-SHA-256 for `KOORUI-MK104-Mastermind.exe` (v1.0.2):
+SHA-256 for `KOORUI-MK104-Mastermind.exe` (v1.0.3):
 
 ```text
-b30a740c3325e354c6e284c56529ff731831bc5c88324970f70bca93dbffa9a4
+cfc38d23740446442c460f1d8b4ad5208d3dfe2659cd8ec8acc746057d802ab4
 ```
 
 To verify the download from PowerShell, run this in the folder containing the EXE and compare the result with the value above.
