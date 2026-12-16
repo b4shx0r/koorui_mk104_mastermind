@@ -729,15 +729,17 @@ def main():
     try:
         device = open_keyboard()
     except UnsupportedKeyboard:
-        language = load_preferences()[-1]
+        *_, resume_live, language = load_preferences()
         message = TRANSLATIONS[language]["unsupported_keyboard"]
         if args.lesen:
             sys.exit(message)
-        popup = tk.Tk()
-        popup.withdraw()
-        messagebox.showwarning(APP_NAME, message, parent=popup)
-        popup.destroy()
-        return
+        if not (args.gruen or resume_live):
+            popup = tk.Tk()
+            popup.withdraw()
+            messagebox.showwarning(APP_NAME, message, parent=popup)
+            popup.destroy()
+            return
+        device = None
     connection = LiveConnection(device)
     try:
         if args.lesen:
