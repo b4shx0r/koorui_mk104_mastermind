@@ -276,7 +276,42 @@ def load_preferences():
     return bytes((0, 255, 0)), "Dauerlicht", False, 2.4, False, "en"
 
 
-def show_window(device, start_green, start_in_tray):
+class LiveConnection:
+    def __init__(self, device):
+        self.device = device
+        self.last_frame = None
+
+    def send_frame(self, colors):
+        now = time.time()
+        # A long wall-clock gap includes Windows suspend, even if the UI timer
+        # only fires after resume. Reopen the HID handle before sending.
+        if self.last_frame is not None and abs(now - self.last_frame) > 2:
+            self.close()
+        if self.device is None:
+            self.device = open_keyboard()
+        try:
+            live_frame(self.device, colors)
+        except OSError:
+            self.close()
+            raise
+        self.last_frame = time.time()
+
+    def stop(self):
+        self.last_frame = None
+        if self.device is not None:
+            try:
+                send(self.device, 0x13)
+            except OSError:
+                self.close()
+
+    def close(self):
+        if self.device is not None:
+            self.device.close()
+            self.device = None
+        self.last_frame = None
+
+
+def show_window(connection, start_green, start_in_tray):
     selected, mode, monochrome, breath_seconds, resume_live, language = load_preferences()
     def tr(key, **values):
         return TRANSLATIONS[language].get(key, TRANSLATIONS["en"][key]).format(**values)
@@ -312,6 +347,7 @@ def show_window(device, start_green, start_in_tray):
         return widget
 
     status = tk.StringVar(value=tr("status"))
+    waiting_for_keyboard = False
     if start_green:
         selected, mode = bytes((0, 255, 0)), "Dauerlicht"
     single_wave = tk.BooleanVar(value=monochrome)
@@ -359,7 +395,7 @@ def show_window(device, start_green, start_in_tray):
             preview.coords(tile, round(index * step), 0, round((index + 1) * step), event.height)
 
     def refresh():
-        nonlocal timer, pressed
+        nonlocal timer, pressed, waiting_for_keyboard
         elapsed = time.monotonic() - started
         try:
             if mode in (TYPING, SCANNER):
@@ -393,12 +429,15 @@ def show_window(device, start_green, start_in_tray):
                 rgb = effect_color(mode, selected, elapsed, breath_seconds)
                 colors = rgb * len(LED_X)
                 draw_preview(lambda _: rgb)
-            live_frame(device, colors)
-        except OSError as error:
-            timer = None
-            status.set(str(error))
-            stop_button.configure(state="disabled")
+            connection.send_frame(colors)
+        except OSError:
+            waiting_for_keyboard = True
+            status.set(tr("reconnecting"))
+            timer = window.after(750, refresh)
             return
+        if waiting_for_keyboard:
+            waiting_for_keyboard = False
+            status.set(tr("live", mode=tr(MODE_LABELS[mode])))
         timer = window.after(20 if mode in (TYPING, SCANNER) else 45, refresh)
 
     save_timer = None
@@ -423,24 +462,27 @@ def show_window(device, start_green, start_in_tray):
             window.after_cancel(save_timer)
         save_timer = window.after(300, save_preferences)
 
+    def live_status():
+        if waiting_for_keyboard:
+            return tr("reconnecting")
+        return tr("live", mode=tr(MODE_LABELS[mode]))
+
     def start():
         if timer is None:
             refresh()
         if timer is not None:
-            status.set(tr("live", mode=tr(MODE_LABELS[mode])))
+            status.set(live_status())
             stop_button.configure(state="normal")
             schedule_save()
 
     def stop():
-        nonlocal timer
+        nonlocal timer, waiting_for_keyboard
         if timer is not None:
             window.after_cancel(timer)
             timer = None
-        try:
-            send(device, 0x13)
-            status.set(tr("stopped"))
-        except OSError as error:
-            status.set(str(error))
+        connection.stop()
+        waiting_for_keyboard = False
+        status.set(tr("stopped"))
         stop_button.configure(state="disabled")
         draw_preview(lambda _: selected)
         schedule_save()
@@ -621,7 +663,7 @@ def show_window(device, start_green, start_in_tray):
             for widget, key in localized_widgets:
                 widget.configure(text=tr(key))
             breath_label.set(tr("breath", seconds=f"{breath_seconds:.1f}"))
-            status.set(tr("status") if timer is None else tr("live", mode=tr(MODE_LABELS[mode])))
+            status.set(tr("status") if timer is None else live_status())
             tray.menu = tray_menu()
             if save_timer is not None:
                 window.after_cancel(save_timer)
@@ -642,10 +684,7 @@ def show_window(device, start_green, start_in_tray):
         save_preferences()
         if timer is not None:
             window.after_cancel(timer)
-            try:
-                send(device, 0x13)
-            except OSError:
-                pass
+            connection.stop()
         tray.stop()
         window.destroy()
 
@@ -699,13 +738,14 @@ def main():
         messagebox.showwarning(APP_NAME, message, parent=popup)
         popup.destroy()
         return
+    connection = LiveConnection(device)
     try:
         if args.lesen:
             print(read_lighting(device).hex(" "))
         else:
-            show_window(device, args.gruen, args.tray)
+            show_window(connection, args.gruen, args.tray)
     finally:
-        device.close()
+        connection.close()
 
 
 if __name__ == "__main__":

@@ -31,7 +31,8 @@
     "green": "Green",
     "blue": "Blue",
     "settings": "Settings",
-    "unsupported_keyboard": "Only the KOORUI MK104 is supported. Connect a KOORUI MK104 and start the app again."
+    "unsupported_keyboard": "Only the KOORUI MK104 is supported. Connect a KOORUI MK104 and start the app again.",
+    "reconnecting": "Waiting for the KOORUI MK104…"
   },
   "de": {
     "name": "Deutsch",
@@ -65,7 +66,8 @@
     "green": "Grün",
     "blue": "Blau",
     "settings": "Einstellungen",
-    "unsupported_keyboard": "Nur die KOORUI MK104 wird unterstützt. Schließe eine KOORUI MK104 an und starte die App erneut."
+    "unsupported_keyboard": "Nur die KOORUI MK104 wird unterstützt. Schließe eine KOORUI MK104 an und starte die App erneut.",
+    "reconnecting": "Warte auf die KOORUI MK104…"
   },
   "fr": {
     "name": "Français",
@@ -99,7 +101,8 @@
     "green": "Vert",
     "blue": "Bleu",
     "settings": "Paramètres",
-    "unsupported_keyboard": "Seul le clavier KOORUI MK104 est pris en charge. Branchez-le puis relancez l’application."
+    "unsupported_keyboard": "Seul le clavier KOORUI MK104 est pris en charge. Branchez-le puis relancez l’application.",
+    "reconnecting": "En attente du clavier KOORUI MK104…"
   },
   "es": {
     "name": "Español",
@@ -133,7 +136,8 @@
     "green": "Verde",
     "blue": "Azul",
     "settings": "Ajustes",
-    "unsupported_keyboard": "Solo se admite el teclado KOORUI MK104. Conéctalo y vuelve a iniciar la aplicación."
+    "unsupported_keyboard": "Solo se admite el teclado KOORUI MK104. Conéctalo y vuelve a iniciar la aplicación.",
+    "reconnecting": "Esperando el teclado KOORUI MK104…"
   },
   "it": {
     "name": "Italiano",
@@ -167,7 +171,8 @@
     "green": "Verde",
     "blue": "Blu",
     "settings": "Impostazioni",
-    "unsupported_keyboard": "È supportata solo la tastiera KOORUI MK104. Collegala e riavvia l’app."
+    "unsupported_keyboard": "È supportata solo la tastiera KOORUI MK104. Collegala e riavvia l’app.",
+    "reconnecting": "In attesa della KOORUI MK104…"
   },
   "pt": {
     "name": "Português",
@@ -201,7 +206,8 @@
     "green": "Verde",
     "blue": "Azul",
     "settings": "Configurações",
-    "unsupported_keyboard": "Apenas o teclado KOORUI MK104 é compatível. Conecte-o e reinicie o aplicativo."
+    "unsupported_keyboard": "Apenas o teclado KOORUI MK104 é compatível. Conecte-o e reinicie o aplicativo.",
+    "reconnecting": "Aguardando o teclado KOORUI MK104…"
   },
   "nl": {
     "name": "Nederlands",
@@ -235,7 +241,8 @@
     "green": "Groen",
     "blue": "Blauw",
     "settings": "Instellingen",
-    "unsupported_keyboard": "Alleen de KOORUI MK104 wordt ondersteund. Sluit deze aan en start de app opnieuw."
+    "unsupported_keyboard": "Alleen de KOORUI MK104 wordt ondersteund. Sluit deze aan en start de app opnieuw.",
+    "reconnecting": "Wachten op de KOORUI MK104…"
   },
   "pl": {
     "name": "Polski",
@@ -269,7 +276,8 @@
     "green": "Zielony",
     "blue": "Niebieski",
     "settings": "Ustawienia",
-    "unsupported_keyboard": "Obsługiwana jest tylko klawiatura KOORUI MK104. Podłącz ją i uruchom ponownie aplikację."
+    "unsupported_keyboard": "Obsługiwana jest tylko klawiatura KOORUI MK104. Podłącz ją i uruchom ponownie aplikację.",
+    "reconnecting": "Oczekiwanie na klawiaturę KOORUI MK104…"
   },
   "tr": {
     "name": "Türkçe",
@@ -303,7 +311,8 @@
     "green": "Yeşil",
     "blue": "Mavi",
     "settings": "Ayarlar",
-    "unsupported_keyboard": "Yalnızca KOORUI MK104 desteklenir. Klavyeyi bağlayın ve uygulamayı yeniden başlatın."
+    "unsupported_keyboard": "Yalnızca KOORUI MK104 desteklenir. Klavyeyi bağlayın ve uygulamayı yeniden başlatın.",
+    "reconnecting": "KOORUI MK104 bekleniyor…"
   },
   "ru": {
     "name": "Русский",
@@ -337,7 +346,8 @@
     "green": "Зелёный",
     "blue": "Синий",
     "settings": "Настройки",
-    "unsupported_keyboard": "Поддерживается только клавиатура KOORUI MK104. Подключите её и перезапустите приложение."
+    "unsupported_keyboard": "Поддерживается только клавиатура KOORUI MK104. Подключите её и перезапустите приложение.",
+    "reconnecting": "Ожидание клавиатуры KOORUI MK104…"
   },
   "zh": {
     "name": "简体中文",
@@ -371,7 +381,8 @@
     "green": "绿",
     "blue": "蓝",
     "settings": "设置",
-    "unsupported_keyboard": "仅支持 KOORUI MK104。请连接该键盘并重新启动应用。"
+    "unsupported_keyboard": "仅支持 KOORUI MK104。请连接该键盘并重新启动应用。",
+    "reconnecting": "正在等待 KOORUI MK104…"
   },
   "ja": {
     "name": "日本語",
@@ -405,7 +416,8 @@
     "green": "緑",
     "blue": "青",
     "settings": "設定",
-    "unsupported_keyboard": "対応するキーボードは KOORUI MK104 のみです。接続してからアプリを再起動してください。"
+    "unsupported_keyboard": "対応するキーボードは KOORUI MK104 のみです。接続してからアプリを再起動してください。",
+    "reconnecting": "KOORUI MK104 の接続を待機中…"
   },
   "ko": {
     "name": "한국어",
@@ -439,7 +451,8 @@
     "green": "초록",
     "blue": "파랑",
     "settings": "설정",
-    "unsupported_keyboard": "KOORUI MK104만 지원합니다. 키보드를 연결한 뒤 앱을 다시 시작하세요."
+    "unsupported_keyboard": "KOORUI MK104만 지원합니다. 키보드를 연결한 뒤 앱을 다시 시작하세요.",
+    "reconnecting": "KOORUI MK104 연결 대기 중…"
   },
   "ar": {
     "name": "العربية",
@@ -473,7 +486,8 @@
     "green": "أخضر",
     "blue": "أزرق",
     "settings": "الإعدادات",
-    "unsupported_keyboard": "يدعم التطبيق لوحة مفاتيح KOORUI MK104 فقط. وصّلها ثم أعد تشغيل التطبيق."
+    "unsupported_keyboard": "يدعم التطبيق لوحة مفاتيح KOORUI MK104 فقط. وصّلها ثم أعد تشغيل التطبيق.",
+    "reconnecting": "في انتظار لوحة مفاتيح KOORUI MK104…"
   },
   "hi": {
     "name": "हिन्दी",
@@ -507,6 +521,7 @@
     "green": "हरा",
     "blue": "नीला",
     "settings": "सेटिंग्स",
-    "unsupported_keyboard": "केवल KOORUI MK104 समर्थित है। इसे कनेक्ट करके ऐप फिर से शुरू करें।"
+    "unsupported_keyboard": "केवल KOORUI MK104 समर्थित है। इसे कनेक्ट करके ऐप फिर से शुरू करें।",
+    "reconnecting": "KOORUI MK104 का इंतज़ार है…"
   }
 }
